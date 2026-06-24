@@ -980,12 +980,13 @@ class _MainAppRouterState extends State<MainAppRouter> {
       shadowColor: Colors.black.withValues(alpha: 0.1),
       actions: [
         if (_currentUser != null) ...[
-          PopupMenuButton(
+          PopupMenuButton<String>(
             icon: const Icon(Icons.menu, color: AppColors.slate),
+            onSelected: _navigateTo,
             itemBuilder: (context) => [
-              PopupMenuItem(
-                onTap: () => _navigateTo('profile'),
-                child: const Row(
+              const PopupMenuItem<String>(
+                value: 'profile',
+                child: Row(
                   children: [
                     Icon(Icons.person, color: AppColors.emerald),
                     SizedBox(width: 12),
@@ -993,9 +994,9 @@ class _MainAppRouterState extends State<MainAppRouter> {
                   ],
                 ),
               ),
-              PopupMenuItem(
-                onTap: () => _navigateTo('history'),
-                child: const Row(
+              const PopupMenuItem<String>(
+                value: 'history',
+                child: Row(
                   children: [
                     Icon(Icons.history, color: AppColors.blue),
                     SizedBox(width: 12),
@@ -1003,9 +1004,9 @@ class _MainAppRouterState extends State<MainAppRouter> {
                   ],
                 ),
               ),
-              PopupMenuItem(
-                onTap: () => _navigateTo('stories'),
-                child: const Row(
+              const PopupMenuItem<String>(
+                value: 'stories',
+                child: Row(
                   children: [
                     Icon(Icons.auto_stories, color: AppColors.purple),
                     SizedBox(width: 12),
@@ -1013,9 +1014,9 @@ class _MainAppRouterState extends State<MainAppRouter> {
                   ],
                 ),
               ),
-              PopupMenuItem(
-                onTap: () => _navigateTo('testimonials'),
-                child: const Row(
+              const PopupMenuItem<String>(
+                value: 'testimonials',
+                child: Row(
                   children: [
                     Icon(Icons.star, color: AppColors.amber),
                     SizedBox(width: 12),
@@ -1024,9 +1025,9 @@ class _MainAppRouterState extends State<MainAppRouter> {
                 ),
               ),
               const PopupMenuDivider(),
-              PopupMenuItem(
-                onTap: () => _navigateTo('video'),
-                child: const Row(
+              const PopupMenuItem<String>(
+                value: 'video',
+                child: Row(
                   children: [
                     Icon(Icons.videocam, color: AppColors.rose),
                     SizedBox(width: 12),
@@ -1681,33 +1682,45 @@ class _HomeDashboardState extends State<HomeDashboard> {
                       color: AppColors.slate,
                     ),
                   ),
-                  const Spacer(),
-                  const _HeaderNavItem(title: 'Campaigns', isActive: true),
                   const SizedBox(width: 16),
-                  const _HeaderNavItem(title: 'How it Works'),
-                  const SizedBox(width: 16),
-                  const _HeaderNavItem(title: 'About Us'),
-                  const SizedBox(width: 20),
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(Icons.search, color: AppColors.slate),
-                  ),
-                  const SizedBox(width: 12),
-                  FilledButton(
-                    onPressed: () => widget.onNavigate('auth'),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.slate,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 22,
-                        vertical: 16,
-                      ),
-                    ),
-                    child: const Text(
-                      'Sign In',
-                      style: TextStyle(color: Colors.white),
+                  Expanded(
+                    child: Wrap(
+                      alignment: WrapAlignment.end,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 16,
+                      runSpacing: 8,
+                      children: [
+                        const _HeaderNavItem(
+                          title: 'Campaigns',
+                          isActive: true,
+                        ),
+                        const _HeaderNavItem(title: 'How it Works'),
+                        const _HeaderNavItem(title: 'About Us'),
+                        IconButton(
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.search,
+                            color: AppColors.slate,
+                          ),
+                        ),
+                        FilledButton(
+                          onPressed: () => widget.onNavigate('auth'),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.slate,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 22,
+                              vertical: 16,
+                            ),
+                          ),
+                          child: const Text(
+                            'Sign In',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -1801,14 +1814,14 @@ class _HomeDashboardState extends State<HomeDashboard> {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                AppColors.rose.withOpacity(0.15),
-                AppColors.orange.withOpacity(0.15),
+                AppColors.rose.withValues(alpha: 0.15),
+                AppColors.orange.withValues(alpha: 0.15),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.rose.withOpacity(0.3)),
+            border: Border.all(color: AppColors.rose.withValues(alpha: 0.3)),
           ),
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -1819,7 +1832,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.rose.withOpacity(0.2),
+                      color: AppColors.rose.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(

@@ -190,7 +190,7 @@ class _VideoUploadScreenState extends State<VideoUploadScreen> {
                           'Upload a 1-minute video showing the impact of donations and stories of needful people.',
                           style: TextStyle(
                             fontSize: 12,
-                            color: AppColors.emerald.withOpacity(0.7),
+                            color: AppColors.emerald.withValues(alpha: 0.7),
                           ),
                         ),
                       ],

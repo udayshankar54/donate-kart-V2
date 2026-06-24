@@ -11,7 +11,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 2200));
     await tester.pumpAndSettle();
 
-    expect(find.text('How would you like to help?'), findsOneWidget);
-    expect(find.text('Browse Kits'), findsWidgets);
+    expect(
+      find.text(
+        'Discover verified campaigns and help individuals or organizations achieve their goals.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Campaigns'), findsOneWidget);
+    expect(find.text('Sign In'), findsOneWidget);
   });
 }
